@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="google-site-verification" content="cehRnUWARzJNrASDXN09x0Al_yrTmBt1tcw-Nj5jzhY">
-  <meta name="description" content="How Seki Stream Sync updates livestream details on an authorized YouTube channel.">
+  <meta name="description" content="How Seki Stream Sync updates livestream details and sends approved private uploads to the correct YouTube channel.">
   <title>Seki Stream Sync</title>
   <link rel="stylesheet" href="site.css">
 </head>
@@ -31,11 +31,15 @@
       </section>
       <section aria-labelledby="connects">
         <h2 id="connects">Why it connects to Google</h2>
-        <p>YouTube API Services let the app confirm the authorized channel and broadcast, read current settings, and apply metadata changes you allow. A preview can check a pending broadcast without saving changes.</p>
+        <p>YouTube API Services let the app confirm the authorized channel and broadcast, read current settings, and apply metadata changes you allow. A preview can check a pending broadcast without saving changes. Private uploads use their own upload and read authorization for each channel.</p>
+      </section>
+      <section aria-labelledby="uploads">
+        <h2 id="uploads">Private uploads</h2>
+        <p>Review and approve a local video file and its details before uploading. Clips and Shorts go to <strong>Seki (@SekiroShadow)</strong>. Full Twitch recordings available as local files go to <strong>Seki VODs (@SekiVODs)</strong>. The uploader verifies the destination and creates a private video. Use <a href="https://studio.youtube.com/">YouTube Studio</a> for Checks and to decide when and how to release it.</p>
       </section>
       <section aria-labelledby="controls">
         <h2 id="controls">Control your connection</h2>
-        <p>You start and stop the stream in your streaming software and control its visibility in YouTube Studio. The sync only changes livestream details. Publishing clips and exporting full VODs are separate workflows.</p>
+        <p>You start and stop the stream in your streaming software and control its visibility in YouTube Studio. The livestream sync changes livestream details. The optional uploader works with files you provide.</p>
         <p>Review the <a href="privacy.html">privacy policy</a> and <a href="terms.html">terms of use</a> before authorizing the app.</p>
       </section>
     </div>

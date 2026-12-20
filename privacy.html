@@ -21,28 +21,30 @@
   <main class="wrap" id="main">
     <header class="hero hero-doc">
       <h1>Privacy policy</h1>
-      <p class="intro">The app uses YouTube API Services to update livestream details on the channel you authorize.</p>
+      <p class="intro">The app uses YouTube API Services for authorized livestream updates and optional private uploads of files you approve.</p>
     </header>
     <article class="article">
       <section aria-labelledby="used">
         <h2 id="used">Information the app uses</h2>
         <ul>
-          <li><strong>Google authorization.</strong> You sign in through Google in your browser. The app receives an authorization code and tokens that allow it to check the selected YouTube channel and make the permitted updates. Google handles your password.</li>
+          <li><strong>Google authorization.</strong> You sign in through Google in your browser. Google handles your password. The app receives an authorization code and tokens that allow it to verify the selected YouTube channel and make the changes you authorize. Upload and read access for each destination uses a separate authorization.</li>
           <li><strong>YouTube channel and broadcast details.</strong> The app reads channel and broadcast identifiers, broadcast status and timing, title, description, tags, category, language settings, and thumbnail information. It uses these to identify the intended broadcast, preserve settings outside the update, and compare the current and requested values. If you explicitly select a thumbnail from a completed broadcast on the same channel, the app retrieves that image for reuse.</li>
           <li><strong>Twitch details and thumbnail artwork.</strong> Streamer.bot supplies the stream title and game category. The app uses those details to choose the title, tags, and category. It can read matching artwork from a local thumbnail folder or render a title card from the game name.</li>
+          <li><strong>Files and details for private uploads.</strong> The uploader reads the local video and metadata you review and approve. It verifies the destination channel and reads back the resulting video’s identifier, visibility, and processing status. Clips and Shorts go to Seki (@SekiroShadow). Full Twitch recordings go to Seki VODs (@SekiVODs) when you supply the local archive file. Obtain Twitch video files separately from the YouTube uploader.</li>
         </ul>
       </section>
       <section aria-labelledby="stored">
         <h2 id="stored">Storage and sharing</h2>
         <p>The app runs on the channel operator’s Windows PC. It saves its OAuth credentials and refresh token in a local file encrypted for that Windows account. It uses access tokens and retrieved metadata in memory. Local job, state, and diagnostic files can contain broadcast identifiers, game information, timestamps, and update results. Temporary rendered thumbnails are removed after the update attempt. Original artwork in your library stays in its folder.</p>
         <p>When the PC is running and the operator is signed in, the app regularly clears old jobs, temporary artwork, and diagnostics. It removes saved YouTube broadcast identifiers and old diagnostic entries within 30 days. It also checks the Google grant and clears stored authorization and related app data if Google reports that the grant is no longer valid.</p>
-        <p>The app sends authorization requests to Google. It sends the authorized metadata and any selected thumbnail to YouTube to apply them to the verified broadcast. Google’s handling of data on those services is described in the <a href="https://www.google.com/policies/privacy/">Google Privacy Policy</a>. The app does not sell this data or use it for advertising or profiling.</p>
+        <p>For uploads, protected local records can contain an upload session, file details used to detect duplicates, the destination channel, and the resulting video identifier and status. The app uses these records to continue an interrupted upload and avoid sending the same approved file twice. Upload credentials are stored separately for each destination channel.</p>
+        <p>The app sends authorization requests to Google. It sends approved livestream metadata and thumbnail artwork to YouTube for the verified broadcast. It sends each approved upload file and its metadata only to YouTube on the verified destination channel. The automatic workflow stages those videos as private. Google’s handling of data on those services is described in the <a href="https://www.google.com/policies/privacy/">Google Privacy Policy</a>. The app does not sell this data or use it for advertising or profiling.</p>
         <p>This documentation is hosted on GitHub Pages. It contains no sign-in form, analytics scripts, or embedded video. GitHub may process request information to deliver the pages. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a></p>
       </section>
       <section aria-labelledby="removal">
         <h2 id="removal">Revoke access and delete local data</h2>
         <p>Disable the Seki Stream Sync actions in Streamer.bot and Windows Task Scheduler to stop automatic updates. To revoke the Google grant, remove the app in <a href="https://security.google.com/settings/security/permissions">Google Account permissions</a>. To delete the app’s local data, remove its saved credentials, job files, state, logs, and any temporary images from the <code>SekiStreamSync</code> folder in Windows Local App Data. Remove any separate copy of the downloaded OAuth credential file as well.</p>
-        <p>You can also run <code>Disconnect-StreamSync.ps1</code> from the app’s local folder to revoke its Google grant and clear the app’s stored authorization and related data. To edit or remove metadata already saved on YouTube, use <a href="https://studio.youtube.com/">YouTube Studio</a>. Deleting local data leaves your YouTube content intact.</p>
+        <p>You can also run <code>Disconnect-StreamSync.ps1</code> from the app’s local folder to revoke the livestream sync grant and clear related local data. You can remove the app’s saved upload credentials and session records from its local storage on the PC. To edit or remove a video or its metadata from YouTube, use <a href="https://studio.youtube.com/">YouTube Studio</a>. Deleting local data leaves your YouTube content intact.</p>
       </section>
       <section aria-labelledby="contact">
         <h2 id="contact">Privacy questions and deletion requests</h2>
