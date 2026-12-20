@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How Seki Stream Sync accesses, uses, and stores data from YouTube and Twitch.">
+  <title>Privacy policy | Seki Stream Sync</title>
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="./">Seki Stream Sync</a>
+      <nav aria-label="Documentation">
+        <a href="privacy.html" aria-current="page">Privacy policy</a>
+        <a href="terms.html">Terms of use</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <header class="hero hero-doc">
+      <h1>Privacy policy</h1>
+      <p class="intro">The app uses YouTube API Services to update livestream details on the channel you authorize.</p>
+    </header>
+    <article class="article">
+      <section aria-labelledby="used">
+        <h2 id="used">Information the app uses</h2>
+        <ul>
+          <li><strong>Google authorization.</strong> You sign in through Google in your browser. The app receives an authorization code and tokens that allow it to check the selected YouTube channel and make the permitted updates. Google handles your password.</li>
+          <li><strong>YouTube channel and broadcast details.</strong> The app reads channel and broadcast identifiers, broadcast status and timing, title, description, tags, category, language settings, and thumbnail information. It uses these to identify the intended broadcast, preserve settings outside the update, and compare the current and requested values. If you explicitly select a thumbnail from a completed broadcast on the same channel, the app retrieves that image for reuse.</li>
+          <li><strong>Twitch details and thumbnail artwork.</strong> Streamer.bot supplies the stream title and game category. The app uses those details to choose the title, tags, and category. It can read matching artwork from a local thumbnail folder or render a title card from the game name.</li>
+        </ul>
+      </section>
+      <section aria-labelledby="stored">
+        <h2 id="stored">Storage and sharing</h2>
+        <p>The app runs on the channel operator’s Windows PC. It saves its OAuth credentials and refresh token in a local file encrypted for that Windows account. It uses access tokens and retrieved metadata in memory. Local job, state, and diagnostic files can contain broadcast identifiers, game information, timestamps, and update results. Temporary rendered thumbnails are removed after the update attempt. Original artwork in your library stays in its folder.</p>
+        <p>The app sends authorization requests to Google. It sends the authorized metadata and any selected thumbnail to YouTube to apply them to the verified broadcast. Google’s handling of data on those services is described in the <a href="https://www.google.com/policies/privacy/">Google Privacy Policy</a>. The app does not sell this data or use it for advertising or profiling.</p>
+        <p>This documentation is hosted on GitHub Pages. It contains no sign-in form, analytics scripts, or embedded video. GitHub may process request information to deliver the pages. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a></p>
+      </section>
+      <section aria-labelledby="removal">
+        <h2 id="removal">Revoke access and delete local data</h2>
+        <p>Disable the Seki Stream Sync actions in Streamer.bot and Windows Task Scheduler to stop automatic updates. To revoke the Google grant, remove the app in <a href="https://security.google.com/settings/security/permissions">Google Account permissions</a>. To delete the app’s local data, remove its saved credentials, job files, state, logs, and any temporary images from the <code>SekiStreamSync</code> folder in Windows Local App Data. Remove any separate copy of the downloaded OAuth credential file as well.</p>
+        <p>To edit or remove metadata already saved on YouTube, use <a href="https://studio.youtube.com/">YouTube Studio</a>. Deleting local data leaves your YouTube content intact.</p>
+      </section>
+      <section aria-labelledby="contact">
+        <h2 id="contact">Privacy questions and deletion requests</h2>
+        <p>Use the developer contact shown on Google’s authorization screen for private requests. General privacy questions can go to the <a href="https://github.com/SekiShadow/sekishadow.github.io/issues">documentation issue tracker</a>. Keep passwords, tokens, and private account details out of public posts.</p>
+      </section>
+    </article>
+  </main>
+  <footer class="wrap site-footer">
+    <p>Seki Stream Sync documentation</p>
+  </footer>
+</body>
+</html>
