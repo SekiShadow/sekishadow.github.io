@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="First playthroughs completed on Seki’s Twitch stream, with links to the VODs and playlists.">
+  <meta property="og:title" content="Seki’s First Playthroughs">
+  <meta property="og:description" content="First playthroughs completed on stream, with links to the VODs and playlists.">
+  <meta property="og:type" content="website">
+  <title>Seki’s First Playthroughs</title>
+  <style>
+    :root {
+      font-family: system-ui, sans-serif;
+      color: #fcf3ef;
+      background: #150f18;
+      --accent: #ffa48e;
+      --secondary: #d8c6d6;
+      --line: #463140;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at 75% 0, #42223a 0, transparent 36rem), #150f18;
+      line-height: 1.55;
+    }
+
+    .wrap { width: min(100% - 2.5rem, 65rem); margin-inline: auto; }
+    header { padding-block: clamp(2.25rem, 9vw, 5.5rem) 1.75rem; }
+    header p { margin-block: .65rem 0; color: var(--secondary); }
+
+    h1 {
+      margin: 0;
+      font: 400 clamp(2.45rem, 6.5vw, 4.8rem)/1.08 Georgia, serif;
+      letter-spacing: -.045em;
+    }
+
+    a { color: var(--accent); text-underline-offset: .2em; }
+    a:hover { color: #ffccbd; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .35rem 1.2rem;
+      margin-top: 1rem;
+    }
+
+    .site-nav [aria-current="page"] { color: #fcf3ef; font-weight: 700; text-decoration: none; }
+
+    .archive {
+      margin: 0;
+      padding: clamp(.65rem, 3vw, 1.6rem) clamp(.85rem, 3vw, 2rem);
+      list-style: none;
+      columns: 2;
+      column-gap: 2.5rem;
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--accent);
+      border-radius: .75rem;
+      background: #211721;
+    }
+
+    .archive li {
+      display: flex;
+      align-items: center;
+      break-inside: avoid;
+      min-height: 2.75rem;
+      padding-block: .55rem;
+      border-bottom: 1px solid #3a2938;
+      overflow-wrap: anywhere;
+    }
+
+    .archive li:last-child { border-bottom: 0; }
+
+    .tier-jump { display: inline-block; margin-top: .85rem; }
+
+    .tier-list {
+      margin-top: 1.4rem;
+      scroll-margin-top: 1rem;
+      padding: clamp(.85rem, 3vw, 1.55rem);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--accent);
+      border-radius: .75rem;
+      background: #211721;
+    }
+
+    .tier-list h2 { margin: 0 0 .85rem; font: 400 clamp(1.55rem, 4.5vw, 2.3rem)/1.15 Georgia, serif; }
+    .tier-board-link { display: block; width: min(100%, 54rem); border-radius: .35rem; }
+    .tier-board { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: .35rem; }
+    .tier-board-link:hover .tier-board { border-color: var(--accent); }
+
+    .bonus {
+      display: inline-block;
+      margin-block: .95rem 0;
+      border: 1px solid var(--line);
+      border-radius: .4rem;
+      background: #261a26;
+      padding: .65rem .95rem;
+      font-weight: 600;
+    }
+
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem 1.5rem;
+      padding-block: 1.75rem 2.5rem;
+    }
+
+    @media (max-width: 44rem) {
+      .wrap { width: calc(100% - 1.5rem); }
+      .archive { columns: 1; }
+    }
+  </style>
+</head>
+<body id="top">
+  <header class="wrap">
+    <h1>Seki’s First Playthroughs</h1>
+    <p>Completed on stream</p>
+    <nav class="site-nav" aria-label="Seki’s pages">
+      <a href="https://sekishadow.github.io/sekiroshadow/favourites/">Favourites</a>
+      <a href="https://sekishadow.github.io/sekiroshadow/playthroughs/" aria-current="page">First Playthroughs</a>
+      <a href="https://sekishadow.github.io/sekiroshadow/">Challenge Runs &amp; Speedruns</a>
+    </nav>
+    <a class="tier-jump" href="#variety-arc-tier-list">Jump to my variety arc tier list</a>
+  </header>
+
+  <main class="wrap">
+    <ul class="archive" aria-label="First playthroughs">
+      <li>Bloodborne</li>
+      <li>The Last of Us</li>
+      <li>Assassin’s Creed Odyssey</li>
+      <li>Red Dead Redemption 2</li>
+      <li>Sekiro</li>
+      <li><a href="https://www.youtube.com/watch?v=iSvrmATpZog&amp;list=PLMz-aRcrVRhlkbjh-v0mRT9QrYXBvGnTF">Elden Ring</a></li>
+      <li><a href="https://www.youtube.com/watch?v=PbPHKtZu9t0&amp;list=PLMz-aRcrVRhlkbjh-v0mRT9QrYXBvGnTF&amp;index=16">Elden Ring Shadow of the Erdtree DLC</a></li>
+      <li><a href="https://www.youtube.com/watch?v=JxFGulWzsmQ&amp;list=PLMz-aRcrVRhlVJzI2dvQE8V31u0fnga_6">Hollow Knight</a></li>
+      <li><a href="https://www.youtube.com/watch?v=9wOBxUVqEBc&amp;list=PLMz-aRcrVRhnsDlt65vr89GP1Fa9L9gRT">Only Up</a></li>
+      <li><a href="https://www.youtube.com/watch?v=0NSDE4TkH1s&amp;list=PLMz-aRcrVRhkTeWzbKJOd_AXJBaLfGFrS">Armored Core 6</a></li>
+      <li><a href="https://www.youtube.com/watch?v=3xfBrjnJTDc&amp;list=PLMz-aRcrVRhlP9_rQk9j0ucm1ju7ZHCWs">Lords of the Fallen 2023</a></li>
+      <li><a href="https://www.youtube.com/watch?v=whvCu2zfSWE&amp;list=PLMz-aRcrVRhlRP4pM9VEpxR3gDesifjQm">Lies of P</a></li>
+      <li><a href="https://www.youtube.com/watch?v=hiAhmc6fbZo&amp;list=PLMz-aRcrVRhkgRbpo5mAWI8Spf4lCwl5f">Lies of P: Overture DLC</a></li>
+      <li><a href="https://www.youtube.com/watch?v=tpYGmHUtoHQ&amp;list=PLMz-aRcrVRhkw6UWXrsMACl1zocnBQRJ5">Starfield</a></li>
+      <li><a href="https://www.youtube.com/watch?v=2Na-l-25ruc&amp;list=PLMz-aRcrVRhmpXUwOUhaQ8xRTn-Ia2rgb">Witcher 3</a></li>
+      <li><a href="https://www.youtube.com/watch?v=-jBH0Tc3-Tw&amp;list=PLMz-aRcrVRhmi0zVNIpZuwrcTAPRm0ErG">Palworld</a></li>
+      <li><a href="https://www.youtube.com/watch?v=A32wwbhTstk&amp;list=PLMz-aRcrVRhndFwesPyyHmWbycKww-Fjf">Another Crab’s Treasure</a></li>
+      <li><a href="https://www.youtube.com/watch?v=htCxQknNOZY&amp;list=PLMz-aRcrVRhlmRZ6quvf01cJEK6F2-c5O">Nine Sols</a></li>
+      <li><a href="https://www.youtube.com/watch?v=u2G7ot2H-mA&amp;list=PLMz-aRcrVRhnt-ouLCA99GLbR8c34s8LU">Black Myth: Wukong</a></li>
+      <li><a href="https://www.youtube.com/watch?v=WwmTToq27YI&amp;list=PLMz-aRcrVRhnifuVDT6wypDS4XoDgsev7">God of War 2018</a></li>
+      <li><a href="https://www.youtube.com/watch?v=B1fwLhNXlCk&amp;list=PLMz-aRcrVRhnifuVDT6wypDS4XoDgsev7&amp;index=8">God of War Ragnarok</a></li>
+      <li><a href="https://www.youtube.com/watch?v=L8od4fl34I0&amp;list=PLMz-aRcrVRhm6a8bQZlySKSs0Z04zz9EE">Silent Hill 2</a></li>
+      <li><a href="https://www.youtube.com/watch?v=yrkJTovoqbE&amp;list=PLMz-aRcrVRhmxdtJPQKmgZ0b3e_Tc5M4v">Resident Evil 2 Remake</a></li>
+      <li><a href="https://www.youtube.com/watch?v=qj3WsbnwSS0&amp;list=PLMz-aRcrVRhmxdtJPQKmgZ0b3e_Tc5M4v&amp;index=4">Resident Evil 3 Remake</a></li>
+      <li><a href="https://www.youtube.com/watch?v=kkS3fQBiMIc&amp;list=PLMz-aRcrVRhmxdtJPQKmgZ0b3e_Tc5M4v&amp;index=7">Resident Evil 4 Remake</a></li>
+      <li><a href="https://www.youtube.com/watch?v=w79nA7PbqG8&amp;list=PLMz-aRcrVRhmxdtJPQKmgZ0b3e_Tc5M4v&amp;index=12">Resident Evil 7</a></li>
+      <li><a href="https://www.youtube.com/watch?v=lM-4HjF7goo&amp;list=PLMz-aRcrVRhmxdtJPQKmgZ0b3e_Tc5M4v&amp;index=15">Resident Evil 8</a></li>
+      <li><a href="https://www.youtube.com/watch?v=ysFKkBWj6N0&amp;list=PLMz-aRcrVRhlzKwUPu6eqKj1awFcCAihD">Bioshock</a></li>
+      <li><a href="https://www.youtube.com/watch?v=Xic_BWoz8UU&amp;list=PLMz-aRcrVRhlzKwUPu6eqKj1awFcCAihD&amp;index=5">Bioshock 2</a></li>
+      <li><a href="https://www.youtube.com/watch?v=IqJz_zFqQDg&amp;list=PLMz-aRcrVRhlzKwUPu6eqKj1awFcCAihD&amp;index=9">Bioshock Infinite</a></li>
+      <li><a href="https://www.youtube.com/watch?v=_QA9SlMrxDE&amp;list=PLMz-aRcrVRhkCiVqcfkZqTzV4OnXvCilU">Ghost of Tsushima</a></li>
+      <li><a href="https://www.youtube.com/watch?v=_fXsWAjsyxQ&amp;list=PLMz-aRcrVRhmKfdjW60QuoLFiTOQ5Rtur">Nioh 2</a></li>
+      <li><a href="https://www.youtube.com/watch?v=xejpKcD7P_A&amp;list=PLMz-aRcrVRhlvXerIKG-J8gi2XTRCJq87">SIFU</a></li>
+      <li><a href="https://www.youtube.com/playlist?list=PLMz-aRcrVRhnRO9visOISfUgwKDgi4Q98">Enotria</a></li>
+      <li><a href="https://www.youtube.com/watch?v=LZslFOKgTJQ&amp;list=PLMz-aRcrVRhkJ8L20CDq00YQjRft2P851">Cyberpunk 2077</a></li>
+      <li><a href="https://www.youtube.com/watch?v=N_WXPYmnWNo&amp;list=PLMz-aRcrVRhlM3OZu3YzS14fs-Q6Zdj2p">Final Fantasy 7 Remake</a></li>
+      <li><a href="https://www.youtube.com/watch?v=gI13odaFZJU&amp;list=PLMz-aRcrVRhkj49y9WCbus2f1vvk5dbND">Final Fantasy 7 Rebirth</a></li>
+      <li><a href="https://www.youtube.com/playlist?list=PLMz-aRcrVRhkkZyJXJxHefA4lErZyAeRs">Devil May Cry 5</a></li>
+      <li><a href="https://www.youtube.com/watch?v=t7wdMsufx7k&amp;list=PLMz-aRcrVRhlLdSWh-HzmXvCbgqMNSDGW">The First Berserker: Khazan</a></li>
+      <li><a href="https://www.youtube.com/watch?v=ndrCuOvMnYI&amp;list=PLMz-aRcrVRhmBIe1xoMDakJeyI10n86VL">Clair Obscur: Expedition 33</a></li>
+      <li><a href="https://www.youtube.com/watch?v=oLNWeFstThQ&amp;list=PLMz-aRcrVRhk5Ia-ltQP70Ao9t7Yeza6W&amp;index=1">Doom 2016</a></li>
+      <li><a href="https://www.youtube.com/watch?v=oUJhXTwlEF4&amp;list=PLMz-aRcrVRhk5Ia-ltQP70Ao9t7Yeza6W&amp;index=2">Doom Eternal</a></li>
+      <li><a href="https://www.youtube.com/watch?v=JMF18piF9CM&amp;list=PLMz-aRcrVRhk5Ia-ltQP70Ao9t7Yeza6W&amp;index=7">Doom: The Dark Ages</a></li>
+      <li><a href="https://www.youtube.com/playlist?list=PLMz-aRcrVRhlIkTYDOQ_jQLBz0E4UJ-WJ">Oblivion Remastered</a></li>
+      <li><a href="https://www.youtube.com/playlist?list=PLMz-aRcrVRhnIwhIyu8MKeqD2LQb3HVue">Elden Ring Nightreign</a></li>
+      <li><a href="https://www.youtube.com/playlist?list=PLMz-aRcrVRhlbWF0LGGjOpUI786QnGCHx">Ninja Gaiden 2 Black</a></li>
+      <li><a href="https://www.youtube.com/watch?v=D7P6eOe6dA4&amp;list=PLMz-aRcrVRhkKbc9QctqdeWrbRhvmEOkV">Ninja Gaiden 2 Black (Master Ninja Difficulty)</a></li>
+      <li><a href="https://www.youtube.com/playlist?list=PLMz-aRcrVRhkfZtYPHKp8l5vUDCp_oC9X">Stellar Blade</a></li>
+      <li><a href="https://www.youtube.com/playlist?list=PLMz-aRcrVRhkN0HVLEklZB8CjI833j_O2">Wo Long: Fallen Dynasty</a></li>
+      <li><a href="https://www.youtube.com/playlist?list=PLMz-aRcrVRhmYA_coYk-dahceELIUVIlP">Metal Gear Rising: Revengeance</a></li>
+      <li><a href="https://www.youtube.com/playlist?list=PLMz-aRcrVRhnTx9zISmnLUvv_of7mCSc1">Bayonetta</a></li>
+      <li><a href="https://www.youtube.com/playlist?list=PLMz-aRcrVRhlAm7vL3M4SbBeDOEVWD3-W">Wuchang: Fallen Feathers</a></li>
+      <li><a href="https://www.youtube.com/playlist?list=PLMz-aRcrVRhlAJj0UZ4sbRmcGm6lh7a3e">Ninja Gaiden Ragebound</a></li>
+      <li><a href="https://www.youtube.com/playlist?list=PLMz-aRcrVRhna8RnnFllhnuEhepro843V">Final Fantasy 16</a></li>
+      <li><a href="https://www.youtube.com/playlist?list=PLMz-aRcrVRhkMr9rRoYsNmy39rxR-B0Ic">NieR: Automata</a></li>
+      <li><a href="https://www.youtube.com/playlist?list=PLMz-aRcrVRhm8w9tdZWthEfrmLI61XiyS">Lost Soul Aside</a></li>
+      <li><a href="https://www.youtube.com/playlist?list=PLMz-aRcrVRhmLhzuokOtx17cHsm5q972c">SHINOBI: Art of Vengeance</a></li>
+      <li><a href="https://www.youtube.com/playlist?list=PLMz-aRcrVRhm4BCpJ_q7V8Ls9DiKCcEZX">Silksong</a></li>
+      <li><a href="https://www.youtube.com/playlist?list=PLMz-aRcrVRhl-la5C51_QUidFwYnMPbmU">Borderlands 4</a></li>
+      <li><a href="https://www.youtube.com/playlist?list=PLMz-aRcrVRhktY81b0G34-Jj1LffY93e0">Silent Hill F</a></li>
+      <li><a href="https://www.youtube.com/watch?v=uZEBRNNRo3g&amp;list=PLMz-aRcrVRhkPPBbdGrNbxYAqu6TNvQcy&amp;index=1">Ninja Gaiden Black</a></li>
+      <li><a href="https://www.youtube.com/watch?v=0ue1I_nW2OA&amp;list=PLMz-aRcrVRhkPPBbdGrNbxYAqu6TNvQcy&amp;index=6">Ninja Gaiden 2 Vanilla</a></li>
+      <li><a href="https://www.youtube.com/watch?v=azdI5CjM2Ek&amp;list=PLMz-aRcrVRhkPPBbdGrNbxYAqu6TNvQcy&amp;index=10">Ninja Gaiden 3: Razor's Edge</a></li>
+      <li><a href="https://www.youtube.com/playlist?list=PLMz-aRcrVRhlmivptZ7kyuwpK82A1nR5K">Ninja Gaiden 4</a></li>
+      <li><a href="https://www.youtube.com/playlist?list=PLMz-aRcrVRhn67ahaFWrstR_qf7G2E8sG">Ninja Gaiden 4 (Master Ninja Difficulty)</a></li>
+      <li><a href="https://www.youtube.com/playlist?list=PLMz-aRcrVRhnnF3HpqngGy7oDk1yGSoPj">Stranger of Paradise: Final Fantasy Origin</a></li>
+      <li><a href="https://www.youtube.com/playlist?list=PLMz-aRcrVRhneempWUzfl3Z8zfrpG9sDD">Nioh</a></li>
+      <li><a href="https://www.youtube.com/playlist?list=PLMz-aRcrVRhm4koOSuy5gRP3SywPURV9d">Rise of the Ronin</a></li>
+      <li><a href="https://www.youtube.com/playlist?list=PLMz-aRcrVRhkUglsxEosW0gKwFnVNasMd">Outer Wilds</a></li>
+      <li><a href="https://www.youtube.com/playlist?list=PLMz-aRcrVRhmnK0D50WUlzaPjucrrfXhY">Code Vein</a></li>
+      <li><a href="https://www.youtube.com/playlist?list=PLMz-aRcrVRhk6IhZHZQ-O9PvDu2EvpTks">Nioh 3</a></li>
+      <li><a href="https://www.youtube.com/watch?v=q-fstUULoUY&amp;list=PLMz-aRcrVRhmxdtJPQKmgZ0b3e_Tc5M4v&amp;index=19">Resident Evil: Requiem</a></li>
+      <li><a href="https://www.youtube.com/playlist?list=PLMz-aRcrVRhkcJ8MbmWyTyZMFMCQoXcfi">Baldur’s Gate 3</a></li>
+      <li><a href="https://www.youtube.com/watch?v=ft7N-D3U0rs&amp;list=PLMz-aRcrVRhm8Tf-rhDPcoqwHvDnygUyh">Naruto Storm 4 (PvP with friends)</a></li>
+    </ul>
+    <section class="tier-list" id="variety-arc-tier-list" aria-labelledby="tier-list-title">
+      <h2 id="tier-list-title">Seki’s Variety Arc Tier List</h2>
+      <a class="tier-board-link" href="variety-arc-tier-list-hd.jpg" aria-label="Open Seki’s full-resolution tier list">
+        <img class="tier-board" src="variety-arc-tier-list-hd.jpg" width="1664" height="2444"
+          alt="Seki’s completed variety arc tier list, with game covers arranged in tiers S+, S, A, B, C and D."
+          loading="lazy">
+      </a>
+      <a class="bonus" href="https://www.twitch.tv/videos/2791539238">Watch the tier list on Twitch</a>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <a href="https://www.twitch.tv/seki">Seki on Twitch</a>
+    <a href="https://www.youtube.com/@SekiVODs">SekiVODs on YouTube</a>
+    <a href="#top">Back to top</a>
+  </footer>
+</body>
+</html>
