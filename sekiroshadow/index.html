@@ -318,7 +318,7 @@ main:has(#speedruns:not([hidden])) #no-hit{margin-top:38px} @media(max-width:580
 <a class="skip" href="#archive">Skip to runs</a>
 <header><div class="wrap bar">
 <a href="#top" class="brand" aria-label="Seki home"><svg viewBox="0 0 56 56" width="43" height="43" aria-hidden="true"><path d="M28 2C1 7 -2 41 26 52C7 37 10 14 28 2M30 3Q51 21 38 39L28 52Q58 44 53 21Q46 6 30 3" fill="#f0715b"/><path fill="#f8e6c6" d="M38 9L17 23L31 29L15 43L40 27L26 21Z"/></svg>Seki</a>
-<nav aria-label="Seki’s pages"><a href="#archive" aria-current="page">Run archive</a><a href="https://sekishadow.github.io/sekiroshadow/playthroughs/">First playthroughs</a><a href="https://sekishadow.github.io/sekiroshadow/favourites/">Favourites</a></nav>
+<nav aria-label="Seki’s pages"><a href="#archive" aria-current="page">Run archive</a><a href="playthroughs/index.html">First playthroughs</a><a href="favourites/index.html">Favourites</a></nav>
 <a class="twitch" href="https://www.twitch.tv/seki"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 1H23V15L16 22H11L8 24V22H1V5ZM6 3V17H10V20L13 17H17L21 13V3Z" fill-rule="evenodd"/><path d="M11 6h2v6h-2zm5 0h2v6h-2z"/></svg>Twitch<span> ↗</span></a>
 </div></header>
 <div id="hero">
@@ -337,7 +337,7 @@ main:has(#speedruns:not([hidden])) #no-hit{margin-top:38px} @media(max-width:580
 <nav id="tabs" aria-label="Run categories"><a href="#challenges">Challenge runs</a><a href="#speedruns">Speedrun history</a><a href="#no-hit">No-hit speedruns</a></nav>
 <label class="find"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/></svg><input id="query" type="search" placeholder="Search runs, games, dates…" aria-label="Search this category"></label>
 </div>
-<div class="filters"><select id="games" aria-label="Choose game"><option value="">All games</option></select><button id="only" aria-pressed="false">World’s first</button><button id="film" aria-pressed="false">With video</button><span id="count" aria-live="polite"></span><button id="reset">Clear filters</button></div>
+<div class="filters"><select id="games" aria-label="Choose game"><option value="">All games</option></select><button id="only" aria-pressed="false">World’s first</button><span id="count" aria-live="polite"></span><button id="reset">Clear filters</button></div>
 <p id="empty" hidden>No runs match those filters. <button>Show all runs</button></p>
 <section id="challenges" aria-label="Challenge runs"><div class="challenge-groups"><section class="game"><div class="game-title"><h3>Dark Souls 3</h3></div><ul><li class="challenge-item"><span>Drunk Souls SL1, All Content</span></li>
 <li class="challenge-item"><span><a href="https://www.twitch.tv/videos/481356994">Any% No-Hit</a></span><span class="date"><time datetime="2019-09-14">14 Sept 2019</time></span></li>
@@ -458,7 +458,7 @@ main:has(#speedruns:not([hidden])) #no-hit{margin-top:38px} @media(max-width:580
 <footer class="wrap"><a href="https://www.twitch.tv/seki">Seki on Twitch ↗</a><a href="#top">Back to top ↑</a></footer>
 <script>(()=>{
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)]
-const tabs=all('#tabs a'), sections=tabs.map(a=>$(a.hash)),select=$('#games'),first=$('#only'),film=$('#film'),query=$('#query')
+const tabs=all('#tabs a'), sections=tabs.map(a=>$(a.hash)),select=$('#games'),first=$('#only'),query=$('#query')
 const games=all('.game'),boards=all('.board'),nh=$('#no-hit')
 const name=g=>g.querySelector('h3').textContent
 const score=g=>['Sekiro','Elden Ring','Dark Souls 3','Hollow Knight'].indexOf(name(g))
@@ -472,15 +472,14 @@ const data=all('main li').map(row=>{
  const group=g?name(g):'Sekiro '+(board?board.querySelector('.board-name').textContent:'No-Hit speedruns')
  const wr=board?/WR at the time/.test(row.querySelector('.record').textContent):!g||/world.s first/i.test(row.textContent)
  if(wr)row.classList.add('wr')
- const vid=!!row.querySelector('a[href*="youtube.com"],a[href*="youtu.be"],a[href*="twitch.tv"]')
- return {row,g,board,wr,vid,tab:g?0:board?1:2,text:norm(group+' '+row.innerText+' '+(row.querySelector('time')?.dateTime||g?.querySelector('time')?.dateTime||''))}
+ return {row,g,board,wr,tab:g?0:board?1:2,text:norm(group+' '+row.innerText+' '+(row.querySelector('time')?.dateTime||g?.querySelector('time')?.dateTime||''))}
 })
 function filter(){
  const words=norm(query.value).split(' ')
  let n=0
  for(const d of data){
  if(d.tab!==tab&&!(tab===1&&on(first)&&d.tab===2))continue
- const ok=(!d.g||!select.value||name(d.g)===select.value)&&(!on(first)||d.wr)&&(!on(film)||d.vid)&&words.every(w=>d.text.includes(w))
+ const ok=(!d.g||!select.value||name(d.g)===select.value)&&(!on(first)||d.wr)&&words.every(w=>d.text.includes(w))
  d.row.hidden=!ok;if(ok)n++
  }
  if(tab===0)for(const g of games)g.hidden=!g.querySelector('li:not([hidden])')
@@ -488,21 +487,21 @@ function filter(){
  const hits=b.querySelectorAll('li:not([hidden])').length
  b.hidden=!hits
  if(!b.dataset.full)b.dataset.full=b.querySelector('.board-meta').textContent
- const filtering=query.value.trim()||on(first)||on(film)
+ const filtering=query.value.trim()||on(first)
  b.querySelector('.board-meta').textContent=filtering?hits+' matching run'+(hits===1?'':'s'):b.dataset.full
  if(filtering&&!b.dataset.filtering){b.dataset.before=b.open?'1':'0';b.dataset.filtering='1'}
  if(filtering)b.open=!!hits
  else if(b.dataset.filtering){b.open=b.dataset.before==='1';delete b.dataset.filtering}
  }
  $('#count').textContent=n+' run'+(n===1?'':'s')
- $('#empty').hidden=n>0;$('#reset').hidden=!(select.value||query.value||on(first)||on(film))
+ $('#empty').hidden=n>0;$('#reset').hidden=!(select.value||query.value||on(first))
  for(const s of sections)s.hidden=s!==sections[tab]||!n
  if(tab===1&&on(first)){
    nh.hidden=!nh.querySelector('li:not([hidden])')
    $('#speedruns').hidden=!boards.some(b=>!b.hidden)
  }
 }
-function reset(){query.value='';select.value='';set(first,false);set(film,false);filter()}
+function reset(){query.value='';select.value='';set(first,false);filter()}
 function choose(i,focus){
  tab=i
  tabs.forEach((a,j)=>{if(i===j)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})
@@ -526,7 +525,7 @@ for(const [i,a] of tabs.entries())a.onclick=e=>{if(e.metaKey||e.ctrlKey||e.shift
 for(const a of all('[data-focus]'))a.onclick=e=>{e.preventDefault();go(a.dataset.focus==='wr'?1:0,a.dataset.focus)}
 $('.bar nav a').onclick=e=>{e.preventDefault();go(0)}
 function clearFocus(){if(['#wr','#first'].includes(location.hash))history.replaceState(null,'',tabs[tab].hash)}
-for(const b of [first,film])b.onclick=()=>{set(b,!on(b));if(b===first){clearFocus();if(on(first))history.replaceState(null,'',tab===1?'#wr':'#first')}filter()}
+for(const b of [first])b.onclick=()=>{set(b,!on(b));if(b===first){clearFocus();if(on(first))history.replaceState(null,'',tab===1?'#wr':'#first')}filter()}
 query.oninput=select.onchange=filter
 $('#reset').onclick=$('#empty button').onclick=()=>{clearFocus();reset()}
 addEventListener('popstate',locationView);locationView()
